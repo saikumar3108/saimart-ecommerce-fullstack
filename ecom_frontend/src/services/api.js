@@ -1,8 +1,10 @@
 import axios from "axios";
 import { AUTH_STORAGE_KEY } from "../constants/auth";
 
+const API_BASE_URL = import.meta.env.VITE_API_URL || "http://localhost:8080/api";
+
 const API = axios.create({
-  baseURL: "http://localhost:8080/api",
+  baseURL: API_BASE_URL,
 });
 
 API.interceptors.request.use((config) => {
